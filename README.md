@@ -2,6 +2,8 @@
 
 This repository holds the code, problem data, analysis outputs and manipulation-check coding for the paper *When Does an AI Team Need a Manager? Authority, Binding Review, and the Repair-Damage Trade-off in LLM Multi-Agent Organizations* (Yukun Zhao).
 
+The code is archived on Zenodo (https://doi.org/10.5281/zenodo.25112463).
+
 The study was preregistered on OSF (https://doi.org/10.17605/OSF.IO/YNHQP). The preregistration includes the code as frozen before the main run (`code_prereg-rq1.zip`).
 
 The model outputs are too large for the repository itself. They are attached to the [v1.0 release](https://github.com/YTSakura233/ai-team-manager/releases/tag/v1.0) as two files:
