@@ -1,0 +1,802 @@
+{
+ "001": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1289.json#3"
+ },
+ "002": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1340.json#0"
+ },
+ "003": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1458.json#0"
+ },
+ "004": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1129.json#0"
+ },
+ "005": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1294.json#4"
+ },
+ "006": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1190.json#2"
+ },
+ "007": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1231.json#0"
+ },
+ "008": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1065.json#0"
+ },
+ "009": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1111.json#0"
+ },
+ "010": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1151.json#0"
+ },
+ "011": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1065.json#3"
+ },
+ "012": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1441.json#0"
+ },
+ "013": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1342.json#0"
+ },
+ "014": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/11.json#0"
+ },
+ "015": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1815.json#3"
+ },
+ "016": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1283.json#0"
+ },
+ "017": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1366.json#0"
+ },
+ "018": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1597.json#4"
+ },
+ "019": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1340.json#0"
+ },
+ "020": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1289.json#0"
+ },
+ "021": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1095.json#2"
+ },
+ "022": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1289.json#0"
+ },
+ "023": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1602.json#0"
+ },
+ "024": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/174.json#2"
+ },
+ "025": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1340.json#0"
+ },
+ "026": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/174.json#2"
+ },
+ "027": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1423.json#0"
+ },
+ "028": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/174.json#2"
+ },
+ "029": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1160.json#0"
+ },
+ "030": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1342.json#2"
+ },
+ "031": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1128.json#0"
+ },
+ "032": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/174.json#2"
+ },
+ "033": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1095.json#2"
+ },
+ "034": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1468.json#0"
+ },
+ "035": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1289.json#0"
+ },
+ "036": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1418.json#3"
+ },
+ "037": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1249.json#0"
+ },
+ "038": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/119.json#0"
+ },
+ "039": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1815.json#3"
+ },
+ "040": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1366.json#0"
+ },
+ "041": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1535.json#2"
+ },
+ "042": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1342.json#2"
+ },
+ "043": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/158.json#2"
+ },
+ "044": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1249.json#0"
+ },
+ "045": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1065.json#0"
+ },
+ "046": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1065.json#0"
+ },
+ "047": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1342.json#0"
+ },
+ "048": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1366.json#0"
+ },
+ "049": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1129.json#0"
+ },
+ "050": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/11.json#3"
+ },
+ "051": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/158.json#2"
+ },
+ "052": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1289.json#0"
+ },
+ "053": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1129.json#0"
+ },
+ "054": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1342.json#2"
+ },
+ "055": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1283.json#0"
+ },
+ "056": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1190.json#2"
+ },
+ "057": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/158.json#2"
+ },
+ "058": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1294.json#1"
+ },
+ "059": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1289.json#3"
+ },
+ "060": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1535.json#2"
+ },
+ "061": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1129.json#0"
+ },
+ "062": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1458.json#0"
+ },
+ "063": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1289.json#3"
+ },
+ "064": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1065.json#3"
+ },
+ "065": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1458.json#0"
+ },
+ "066": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1441.json#0"
+ },
+ "067": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1249.json#0"
+ },
+ "068": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1535.json#2"
+ },
+ "069": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1458.json#0"
+ },
+ "070": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1342.json#2"
+ },
+ "071": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/180.json#2"
+ },
+ "072": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1468.json#0"
+ },
+ "073": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/180.json#2"
+ },
+ "074": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/11.json#0"
+ },
+ "075": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1597.json#4"
+ },
+ "076": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1423.json#0"
+ },
+ "077": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1294.json#1"
+ },
+ "078": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1128.json#0"
+ },
+ "079": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1129.json#0"
+ },
+ "080": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1289.json#0"
+ },
+ "081": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1342.json#0"
+ },
+ "082": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1488.json#0"
+ },
+ "083": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1423.json#0"
+ },
+ "084": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/11.json#0"
+ },
+ "085": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1190.json#2"
+ },
+ "086": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1065.json#3"
+ },
+ "087": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1441.json#0"
+ },
+ "088": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1283.json#0"
+ },
+ "089": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1294.json#4"
+ },
+ "090": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1602.json#0"
+ },
+ "091": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1278.json#4"
+ },
+ "092": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1190.json#2"
+ },
+ "093": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1597.json#4"
+ },
+ "094": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1488.json#0"
+ },
+ "095": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/180.json#2"
+ },
+ "096": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1535.json#2"
+ },
+ "097": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1160.json#0"
+ },
+ "098": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/11.json#3"
+ },
+ "099": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1283.json#0"
+ },
+ "100": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1289.json#0"
+ },
+ "101": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1294.json#1"
+ },
+ "102": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1231.json#0"
+ },
+ "103": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1084.json#0"
+ },
+ "104": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1084.json#0"
+ },
+ "105": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1128.json#0"
+ },
+ "106": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1151.json#0"
+ },
+ "107": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/180.json#2"
+ },
+ "108": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1160.json#0"
+ },
+ "109": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1366.json#0"
+ },
+ "110": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1468.json#0"
+ },
+ "111": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1278.json#4"
+ },
+ "112": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1151.json#0"
+ },
+ "113": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1289.json#0"
+ },
+ "114": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1249.json#0"
+ },
+ "115": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1084.json#0"
+ },
+ "116": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1294.json#4"
+ },
+ "117": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1602.json#0"
+ },
+ "118": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1111.json#0"
+ },
+ "119": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1815.json#3"
+ },
+ "120": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1129.json#0"
+ },
+ "121": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1602.json#0"
+ },
+ "122": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1129.json#0"
+ },
+ "123": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/11.json#3"
+ },
+ "124": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1289.json#0"
+ },
+ "125": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1342.json#0"
+ },
+ "126": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1815.json#3"
+ },
+ "127": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1160.json#0"
+ },
+ "128": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1231.json#0"
+ },
+ "129": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1488.json#0"
+ },
+ "130": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1294.json#4"
+ },
+ "131": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1423.json#0"
+ },
+ "132": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/11.json#0"
+ },
+ "133": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/11.json#3"
+ },
+ "134": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1151.json#0"
+ },
+ "135": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1095.json#2"
+ },
+ "136": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/119.json#0"
+ },
+ "137": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1289.json#3"
+ },
+ "138": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1468.json#0"
+ },
+ "139": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/119.json#0"
+ },
+ "140": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1095.json#2"
+ },
+ "141": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1597.json#4"
+ },
+ "142": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/158.json#2"
+ },
+ "143": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1129.json#0"
+ },
+ "144": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/119.json#0"
+ },
+ "145": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1231.json#0"
+ },
+ "146": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1278.json#4"
+ },
+ "147": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1441.json#0"
+ },
+ "148": {
+  "exec": "qwen",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1418.json#3"
+ },
+ "149": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1111.json#0"
+ },
+ "150": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1418.json#3"
+ },
+ "151": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1128.json#0"
+ },
+ "152": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1418.json#3"
+ },
+ "153": {
+  "exec": "qwen",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1294.json#1"
+ },
+ "154": {
+  "exec": "ministral",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1084.json#0"
+ },
+ "155": {
+  "exec": "ministral",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1340.json#0"
+ },
+ "156": {
+  "exec": "ministral",
+  "condition": "flat",
+  "draft_id": "math4500-test/algebra/1111.json#0"
+ },
+ "157": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1488.json#0"
+ },
+ "158": {
+  "exec": "qwen",
+  "condition": "mgr-advisory",
+  "draft_id": "math4500-test/algebra/1065.json#3"
+ },
+ "159": {
+  "exec": "qwen",
+  "condition": "peer-binding",
+  "draft_id": "math4500-test/algebra/1278.json#4"
+ },
+ "160": {
+  "exec": "ministral",
+  "condition": "hier",
+  "draft_id": "math4500-test/algebra/1065.json#0"
+ }
+}

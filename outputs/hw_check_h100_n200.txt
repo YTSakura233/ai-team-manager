@@ -1,0 +1,2 @@
+CHECK qwen {"n": 200, "q_g4": 0.96, "q_h100": 0.97, "diff": 0.01, "ci95": [-0.018, 0.038], "g4_right_h100_wrong": 3, "g4_wrong_h100_right": 5, "same_text": 52, "same_answer": 191, "trunc_g4": 1, "trunc_h100": 0, "tokens_g4": 1390, "tokens_h100": 1324, "minutes": 2.3}
+CHECK ministral {"n": 200, "q_g4": 0.895, "q_h100": 0.855, "diff": -0.04, "ci95": [-0.07, -0.01], "g4_right_h100_wrong": 9, "g4_wrong_h100_right": 1, "same_text": 76, "same_answer": 181, "trunc_g4": 0, "trunc_h100": 1, "tokens_g4": 1411, "tokens_h100": 1459, "minutes": 2.6}

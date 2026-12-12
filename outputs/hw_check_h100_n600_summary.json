@@ -1,0 +1,40 @@
+{
+ "qwen": {
+  "n": 600,
+  "q_g4": 0.968,
+  "q_h100_n600": 0.968,
+  "diff": 0.0,
+  "ci95": [
+   -0.014,
+   0.014
+  ],
+  "g4_right_h100_n600_wrong": 9,
+  "g4_wrong_h100_n600_right": 9,
+  "same_text": 183,
+  "same_answer": 580,
+  "trunc_g4": 1,
+  "trunc_h100_n600": 0,
+  "tokens_g4": 1282,
+  "tokens_h100_n600": 1305,
+  "minutes": 8.2
+ },
+ "ministral": {
+  "n": 600,
+  "q_g4": 0.867,
+  "q_h100_n600": 0.855,
+  "diff": -0.012,
+  "ci95": [
+   -0.032,
+   0.009
+  ],
+  "g4_right_h100_n600_wrong": 23,
+  "g4_wrong_h100_n600_right": 16,
+  "same_text": 229,
+  "same_answer": 525,
+  "trunc_g4": 0,
+  "trunc_h100_n600": 1,
+  "tokens_g4": 1264,
+  "tokens_h100_n600": 1323,
+  "minutes": 23.4
+ }
+}
