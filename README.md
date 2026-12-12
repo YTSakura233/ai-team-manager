@@ -4,14 +4,14 @@ This repository holds the code, problem data, analysis outputs and manipulation-
 
 The study was preregistered on OSF (https://osf.io/ynhqp). The preregistration includes the code as frozen before the main run (`code_prereg-rq1.zip`).
 
-The model outputs are too large for this repository. They are archived on OSF as two files:
+The model outputs are too large for the repository itself. They are attached to the [v1.0 release](https://github.com/YTSakura233/ai-team-manager/releases/tag/v1.0) as two files:
 
 | File | Contents |
 |---|---|
 | `formal_main_results.tar.gz` | One JSON record per draft, revision, review and probe answer for both executors (`code/results/formal_main/`), the run logs, the reviewer re-measurement and the GPU consistency checks |
 | `formal_main_cache.tar.gz` | Every model request of the run and its full response (`code/cache/`, 26,786 files) |
 
-`SHA256SUMS` next to them on OSF lists their checksums. Both archives unpack into `code/` in this repository.
+`SHA256SUMS` in the same release lists their checksums. Both archives unpack into `code/` in this repository.
 
 Comments and log messages in the code are in Chinese. The paper and this README describe what each step does.
 
@@ -46,9 +46,13 @@ Main entry points:
 
 You need Python 3.9 or later. The pipeline uses only the standard library. The analysis needs `scipy`, and the figures need `numpy` and `matplotlib`.
 
-1. Download both archives from OSF and unpack them in the repository root:
+1. Download both archives from the v1.0 release, check them, and unpack them in the repository root:
 
    ```bash
+   curl -LO https://github.com/YTSakura233/ai-team-manager/releases/download/v1.0/formal_main_results.tar.gz
+   curl -LO https://github.com/YTSakura233/ai-team-manager/releases/download/v1.0/formal_main_cache.tar.gz
+   curl -LO https://github.com/YTSakura233/ai-team-manager/releases/download/v1.0/SHA256SUMS
+   shasum -a 256 -c SHA256SUMS
    tar xzf formal_main_results.tar.gz
    tar xzf formal_main_cache.tar.gz
    ```
@@ -108,4 +112,4 @@ Set `OPENAI_URLS` to the live servers and drop `--max-paid-calls 0` if you want 
 
 ## License
 
-The code is released under the MIT License (see `LICENSE`). The analysis outputs, coding files and the OSF archives are released under CC BY 4.0. The archives contain model outputs from Qwen3.5-9B, Ministral 3 8B and DeepSeek V4 Pro, which remain subject to those models' licenses and terms of use.
+The code is released under the MIT License (see `LICENSE`). The analysis outputs, coding files and the release archives are released under CC BY 4.0. The archives contain model outputs from Qwen3.5-9B, Ministral 3 8B and DeepSeek V4 Pro, which remain subject to those models' licenses and terms of use.
