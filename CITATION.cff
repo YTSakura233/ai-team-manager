@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "When Does an AI Team Need a Manager? Code and data"
+type: software
+authors:
+  - family-names: Zhao
+    given-names: Yukun
+    affiliation: "The Kyoto College of Graduate Studies for Informatics"
+license: MIT
+repository-code: "https://github.com/YTSakura233/ai-team-manager"
+version: "1.0.1"
+date-released: "2026-12-12"
+abstract: >-
+  Code, problem data, analysis outputs and manipulation-check coding for the paper
+  "When Does an AI Team Need a Manager? Authority, Binding Review, and the
+  Repair-Damage Trade-off in LLM Multi-Agent Organizations". The study was
+  preregistered on OSF (https://doi.org/10.17605/OSF.IO/YNHQP). The model outputs
+  of the main run and the cache of every model request and response are attached
+  to the v1.0 release of the GitHub repository.
+keywords:
+  - large language models
+  - multi-agent systems
+  - review
+  - hierarchy
+  - preregistration
