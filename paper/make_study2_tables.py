@@ -154,37 +154,85 @@ def main(res_dir, n_boot, out_md):
     print(f"写好 {out_md}（{len(cells)} 格）和 figures/study2_dD.*")
 
 
+EX_FIG = ("q9", "q9t", "q27", "oss", "ossm", "gemma4", "olmo3")   # 与正文表 8–10 同一顺序
+
+
 def figure(cells, outdir):
+    """2026-12-19 改：按任务分两组（MATH 在上），组内按表 8 的顺序；换说法没通过理解检查的点画成灰色叉并在图注说明。"""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    BLUE, ORANGE, INK, INK2 = "#257de0", "#f47230", "#191919", "#666666"   # 和 make_figures.py 同一套颜色
+    BLUE, ORANGE, INK, INK2, GREY = "#257de0", "#f47230", "#191919", "#666666", "#9a9a9a"
     plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
                          "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "axes.axisbelow": True})
-    keys = list(cells)
-    fig, ax = plt.subplots(figsize=(6.0, 0.42 * len(keys) + 0.9))
+    keys = sorted(cells, key=lambda k: (k[0] != "math", EX_FIG.index(k[1])))
+    ys, y = {}, 0.0
     for i, k in enumerate(keys):
-        y = len(keys) - 1 - i
+        if i and k[0] != keys[i - 1][0]:
+            y += 0.6                                   # 两个任务之间空一点
+        ys[k] = y
+        y += 1
+    top = y - 1
+    fig, ax = plt.subplots(figsize=(6.0, 0.42 * len(keys) + 1.1))
+    seen = set()
+    for k in keys:
+        yy = top - ys[k]
+        pfail = not ((cells[k].get("probe") or {}).get("para") or (0, 0, 0, True))[3]
         for t, col, dy, filled, lab in ((cells[k]["H1"], BLUE, 0.13, True, "original wording"),
-                                         (cells[k].get("PD"), ORANGE, -0.13, False, "reworded (exploratory)")):
+                                         (cells[k].get("PD"), GREY if pfail else ORANGE, -0.13, False,
+                                          "reworded, failed comprehension check" if pfail else "reworded (exploratory)")):
             if not t or t[0] is None:
                 continue
             est, lo, hi, _ = t
             if lo is not None:
-                ax.plot([lo, hi], [y + dy] * 2, color=col, lw=2, solid_capstyle="round")
-            ax.plot([est], [y + dy], marker="o", ms=6, color=col, mfc=col if filled else "white", mew=1.6,
-                    mec=col, label=lab if i == 0 else None, zorder=3)
+                ax.plot([lo, hi], [yy + dy] * 2, color=col, lw=2, solid_capstyle="round")
+            ax.plot([est], [yy + dy], marker="x" if (pfail and not filled) else "o", ms=6, color=col,
+                    mfc=col if filled else "white", mew=1.6, mec=col, label=None if lab in seen else lab, zorder=3)
+            seen.add(lab)
     ax.axvline(0, color=INK2, lw=0.8)
-    ax.set_yticks(range(len(keys)))
-    ax.set_yticklabels([f"{NAME[e]}, {TASK[t]}" for t, e in reversed(keys)])
+    split = top - (ys[[k for k in keys if k[0] == "mmlu"][0]] - 0.8) if any(k[0] == "mmlu" for k in keys) else None
+    if split is not None:
+        ax.axhline(split, color=INK2, lw=0.6, ls=(0, (2, 2)))
+    ax.set_yticks([top - ys[k] for k in keys])
+    ax.set_yticklabels([f"{NAME[e]}, {TASK[t]}" for t, e in keys])
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("ΔD = D_H − D_F at B_max (share of correct drafts)")
-    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=8, borderaxespad=0.2)
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, fontsize=7.5, borderaxespad=0.2)
     (outdir / "figures").mkdir(exist_ok=True)
     for ext in ("pdf", "png"):
         fig.savefig(outdir / "figures" / f"study2_dD.{ext}", dpi=300, bbox_inches="tight")
     plt.close(fig)
+
+
+def figure_from_tables(md):
+    """只重画图：从已生成的表（表 8 的 ΔD、表 10 的换说法 ΔD 与理解检查）读数，不重跑自助法。"""
+    import re
+    txt = Path(md).read_text(encoding="utf-8")
+    inv = {(TASK[t], NAME[e]): (t, e) for t, e in ORDER}
+    num = r"([+-]?\d\.\d+)"
+    ci = num + r" \[" + num + r", " + num + r"\]"
+    cells, head = {}, ""
+    for line in txt.splitlines():
+        cols = [c.strip() for c in line.strip("|").split("|")]
+        if line.startswith("| Task"):
+            head = line
+        if len(cols) < 3 or (cols[0], cols[1]) not in inv:
+            continue
+        k = inv[(cols[0], cols[1])]
+        c = cells.setdefault(k, {})
+        if "ΔD reworded" in head:                     # 表 10：换说法
+            m = re.match(ci, cols[2].replace("−", "-"))
+            c["PD"] = tuple(float(x) for x in m.groups()) + (None,)
+            c["probe"] = {"para": (0, 0, 0, "pass" in cols[-1])}
+        elif "Holm p" in head and "H1" not in c:      # 表 8：原句 ΔD
+            for col in cols:
+                m = re.fullmatch(ci, col.replace("−", "-"))
+                if m:
+                    c["H1"] = tuple(float(x) for x in m.groups()) + (None,)
+                    break
+    figure({k: v for k, v in cells.items() if "H1" in v}, Path(md).parent)
+    print("只重画了 figures/study2_dD.*")
 
 
 if __name__ == "__main__":
@@ -192,5 +240,6 @@ if __name__ == "__main__":
     ap.add_argument("--results", default=str(D.parent / "code" / "results" / "study2_main"))
     ap.add_argument("--n-boot", type=int, default=N_BOOT)
     ap.add_argument("--out", default=str(D / "RQ1_study2_tables.md"))
+    ap.add_argument("--figure-only", action="store_true", help="只按 --out 里已有的表重画图 3")
     a = ap.parse_args()
-    main(a.results, a.n_boot, a.out)
+    figure_from_tables(a.out) if a.figure_only else main(a.results, a.n_boot, a.out)

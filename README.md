@@ -1,6 +1,6 @@
 # When Should a Reviewer's Rejection Bind an LLM Executor? Code and data
 
-This repository holds the code, problem data, analysis outputs and manipulation-check coding for the paper *When Should a Reviewer's Rejection Bind an LLM Executor? Two Preregistered Studies of Authority, Binding Force, and the Repair-Damage Trade-off* (Yukun Zhao). Versions 1.x of this repository went with an earlier, single-study version of the paper, which covered what is now Study 1.
+This repository holds the code, problem data, analysis outputs and manipulation-check coding for the paper *When Should a Reviewer's Rejection Bind an LLM Executor? Damage and Repair in Two Preregistered Studies on MATH and MMLU-Pro* (Yukun Zhao). Versions 1.x of this repository went with an earlier, single-study version of the paper, which covered what is now Study 1.
 
 Both studies were preregistered on OSF, and each registration includes the code as frozen before its main run:
 
@@ -45,6 +45,7 @@ Main entry points for Study 1:
 | `analyze_delta_grid.py` | H versus F at every budget |
 | `analyze_tokens.py` | Output-token use (a preregistered outcome) |
 | `analyze_rq1_revision.py` | Exploratory: kept-answer shares, the minimum detectable repair effect, and the threshold K as a catch-to-false-rejection ratio |
+| `analyze_review_checks.py` | Exploratory checks added in revision, for both studies: resampled usual-case shares, intervals for the threshold K and for the real reviewers' a, c and c/a, test-half rates on the drafts the reviewer rejected, damage split by kind, equal-weight averages, and Study 2 comprehension counts per message |
 | `score_open_probe.py` | Scores the blind coding of the open-ended probe answers against the condition key |
 | `orchestra/protocol.py` | All Study 1 prompts and the four review structures |
 | `vllm_proxy.py` | Proxy in front of the Ministral server (see the paper's serving details) |
@@ -90,6 +91,7 @@ You need Python 3.9 or later. The pipeline uses only the standard library. The a
    python3 analyze_delta_grid.py --tag main
    python3 analyze_tokens.py --tag main
    python3 analyze_rq1_revision.py --tag main
+   python3 analyze_review_checks.py --study 1       # outputs/analyze_review_checks_study1.txt
    python3 score_open_probe.py ../manipulation_check/open_probe_key.json ../manipulation_check/open_probe_coding.md
    ```
 
@@ -107,6 +109,7 @@ You need Python 3.9 or later. The pipeline uses only the standard library. The a
    cd code
    python3 analyze_study2.py --tag main          # 10,000 bootstrap resamples per test; this takes several hours
    python3 analyze_study2_extra.py               # a few seconds
+   python3 analyze_review_checks.py --study 2    # about a minute; outputs/study2/analyze_review_checks_study2.txt
    ```
 
    `analyze_study2_main_14cells_1218.txt` is the output of the first command and `analyze_study2_extra_1218.txt` of the second. `analyze_study2_main_12cells_1216.txt` is an earlier run of the same frozen script on the 12 cells that had finished when the first funding phase ended; the registration fixed the order of the cells in advance so that a partial run could be analysed.

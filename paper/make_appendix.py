@@ -64,6 +64,12 @@ def parse():
             val = "Flat" if "总是扁平" in rule else rule.replace("p>", "")
             ci = (m.group(3), m.group(4)) if m.group(3) else None
             d["pstar"][B] = (val, ci, int(m.group(5)))
+        # 2026-12-19：冻结脚本在点估计是 Flat 时不重抽、印 0%；占比改用 analyze_review_checks 真重抽的结果
+        rc = (OUT / "analyze_review_checks_study1.txt").read_text(encoding="utf-8")
+        for m in re.finditer(rf"  {ex} B=\s*(\d+): .*?常见情形占 (\d+)%", rc):
+            B = int(m.group(1))
+            v, c0, _ = d["pstar"][B]
+            d["pstar"][B] = (v, c0, int(m.group(2)))
         for m in re.finditer(rf"B=\s*(\d+): 说话人→D ({NUM}) \[({NUM}), ({NUM})\].*?强制力→D ({NUM}) \[({NUM}), ({NUM})\].*?"
                              rf"说话人→R ({NUM}) \[({NUM}), ({NUM})\].*?强制力→R ({NUM}) \[({NUM}), ({NUM})\]", xb[ex]):
             v = [float(m.group(i)) for i in range(2, 14)]
@@ -121,7 +127,9 @@ def main():
     L += ["**Table A2.** H versus F at every budget: ΔD = D_H − D_F, ΔR = R_H − R_F, and the reviewer accuracy p\\* "
           "above which H gives higher expected accuracy. \"Flat\" means ΔR ≤ 0 < ΔD, so F is at least as good for "
           "every reviewer accuracy. The p\\* interval is reported only when at least 50% of resamples fall in the usual "
-          "case (ΔD ≥ 0 and ΔR > 0); the last column gives that share.", "",
+          "case (ΔD ≥ 0 and ΔR > 0); the last column gives that share. The frozen script did not resample when the point "
+          "estimate was Flat and printed 0% for those rows; the shares shown were recomputed with the same seed "
+          "(Appendix F).", "",
           "| Executor | B | ΔD [95% CI] | ΔR [95% CI] | p\\* | p\\* 95% CI | Usual case |",
           "|---|---|---|---|---|---|---|"]
     for ex in EX:

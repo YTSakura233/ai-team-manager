@@ -12,8 +12,8 @@ version: "2.0.0"
 date-released: "2026-12-18"
 abstract: >-
   Code, problem data, analysis outputs and manipulation-check coding for the paper
-  "When Should a Reviewer's Rejection Bind an LLM Executor? Two Preregistered Studies
-  of Authority, Binding Force, and the Repair-Damage Trade-off". Study 1 was
+  "When Should a Reviewer's Rejection Bind an LLM Executor? Damage and Repair in Two
+  Preregistered Studies on MATH and MMLU-Pro". Study 1 was
   preregistered on OSF (https://doi.org/10.17605/OSF.IO/YNHQP) and Study 2 as a
   follow-up (https://doi.org/10.17605/OSF.IO/QBDT9). The model outputs and the cache
   of every model request and response are attached to the v1.0 (Study 1) and v2.0
