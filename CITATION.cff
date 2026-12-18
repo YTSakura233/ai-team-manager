@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code or data, please cite it as below."
+message: "If you use this code or data, please cite the paper below."
 title: "When Should a Reviewer's Rejection Bind an LLM Executor? Code and data"
 type: software
 authors:
@@ -24,3 +24,16 @@ keywords:
   - review
   - hierarchy
   - preregistration
+preferred-citation:
+  type: article
+  status: preprint
+  title: "When Should a Reviewer's Rejection Bind an LLM Executor? Damage and Repair in Two Preregistered Studies on MATH and MMLU-Pro"
+  authors:
+    - family-names: Zhao
+      given-names: Yukun
+      affiliation: "The Kyoto College of Graduate Studies for Informatics"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25378681"
+  url: "https://doi.org/10.5281/zenodo.25378681"

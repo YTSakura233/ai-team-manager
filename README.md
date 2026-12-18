@@ -2,6 +2,8 @@
 
 This repository holds the code, problem data, analysis outputs and manipulation-check coding for the paper *When Should a Reviewer's Rejection Bind an LLM Executor? Damage and Repair in Two Preregistered Studies on MATH and MMLU-Pro* (Yukun Zhao). Versions 1.x of this repository went with an earlier, single-study version of the paper, which covered what is now Study 1.
 
+The paper is available as a preprint on Zenodo: https://doi.org/10.5281/zenodo.25378681
+
 Both studies were preregistered on OSF, and each registration includes the code as frozen before its main run:
 
 - Study 1: https://doi.org/10.17605/OSF.IO/YNHQP (`code_prereg-rq1.zip`)
