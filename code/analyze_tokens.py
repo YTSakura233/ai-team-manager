@@ -1,4 +1,4 @@
-"""（导师写，2026-12-12，看到正式结果之后写）预注册 3.4 节的结果变量 "Tokens used in each condition"。
+"""（2026-12-12，看到正式结果之后写）预注册 3.4 节的结果变量 "Tokens used in each condition"。
 预注册没有给这个变量定检验，这里全部是描述：均值、中位数、超过 4,096 的比例、写到 B_max 上限的比例；
 均值差的区间用冻结脚本同一套按题聚类自助法（boot，10,000 次，种子 20261203）。不重新生成任何东西。
   python3 analyze_tokens.py --tag main      （需要 scipy：uv run --offline --no-project --with scipy python3 ...）

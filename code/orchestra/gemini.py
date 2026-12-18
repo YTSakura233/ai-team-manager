@@ -1,4 +1,4 @@
-"""Gemini API 调用层（2026-11-30，导师写）：接口和 orchestra/llm.py 的 LLM 相同，带同样的磁盘缓存。
+"""Gemini API 调用层（2026-11-30）：接口和 orchestra/llm.py 的 LLM 相同，带同样的磁盘缓存。
 
 用途：试做 5c 用 Gemini 免费层写真理由（决定 10 的退路）。key 从 code/.env 的 GEMINI_API_KEY 读，不进版本库。
 key 只放在请求头里，不放进 URL，也不写进缓存和日志。

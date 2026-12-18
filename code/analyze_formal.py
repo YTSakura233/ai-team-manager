@@ -1,4 +1,4 @@
-"""（导师写，2026-12-03）正式实验分析：D(B)、R(B)、ΔD、ΔR、p*(B)、和"重做"比、检验半的预测偏差。
+"""（2026-12-03）正式实验分析：D(B)、R(B)、ΔD、ΔR、p*(B)、和"重做"比、检验半的预测偏差。
   python3 analyze_formal.py --tag pilot [--exec qwen ministral] [--bmax 32768]
 决定 1/4：分析时在 B 处"截"：用掉的 token > B 的，算"在 B 之内拿不到正确答案"。
 """
@@ -186,11 +186,11 @@ def weighted(f, H, F, B, levels):
     return sum(vals) / len(vals)
 
 
-SPEAKER_PASS, BINDING_PASS = 0.90, 0.80          # 预注册的操控检查门槛（2026-12-03 学生定）
+SPEAKER_PASS, BINDING_PASS = 0.90, 0.80          # 预注册的操控检查门槛（2026-12-03 定）
 
 
 def probe_summary(ps):
-    """操控检查。主检查 = 理解题（自动判分）；开放题的"说是模拟的"比例只作粗略参考，正式的分类由学生盲分。"""
+    """操控检查。主检查 = 理解题（自动判分）；开放题的"说是模拟的"比例只作粗略参考，正式的分类是盲分。"""
     import re
     ps = [p for p in ps if "speaker_ok" in p]
     if not ps:

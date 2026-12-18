@@ -1,4 +1,4 @@
-"""（导师写，2026-12-03）正式实验代码的单元测试。  python3 -m pytest -q test_formal.py"""
+"""（2026-12-03）正式实验代码的单元测试。  python3 -m pytest -q test_formal.py"""
 import json
 import re
 

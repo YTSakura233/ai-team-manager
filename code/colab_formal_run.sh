@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# （导师写，2026-12-08）Colab G4 上的正式实验本体，由 colab_formal_setup.py 在后台起，在 /content/code 里运行。
+# （2026-12-08）Colab G4 上的正式实验本体，由 colab_formal_setup.py 在后台起，在 /content/code 里运行。
 # 命令和参数照 CLOUD.md 第 2 节（设计文档决定 12），只有 --workers 按 12-06 测速调成 96（部署参数，不改输出）。
 # 两个执行者各一条流水线同时跑：筛选 → 校准（真理由用 DeepSeek，付费上限两边合计 600 次）→ 检验半 → 操控检查。
 # 每步的退出码写进 /content/formal_status.txt；全成功写 /content/formal_DONE，有失败写 /content/formal_FAILED。
@@ -36,8 +36,8 @@ st "开始 reviewer（审查者冤枉率重测，只记录）"
 if python3 cloud_check.py reviewer --workers $W > $L/reviewer.log 2>&1; then st "完成 reviewer"; else st "reviewer 退出码非 0（只记录，继续）"; fi
 
 # DeepSeek 付费上限：formal.py 的 --max-paid-calls 只数这一次运行里没命中缓存的调用，换机器重跑会重新计数。
-# 所以按缓存里已有的 DeepSeek 调用数算剩余总额，再按 Qwen 250 : Ministral 150 分给两边，总数不会超过学生批的上限。
-# 12-09/10 第一次运行用掉 600（Qwen 350、Ministral 250，各自到上限停下）；12-10 学生同意总上限加到 1000。
+# 所以按缓存里已有的 DeepSeek 调用数算剩余总额，再按 Qwen 250 : Ministral 150 分给两边，总数不会超过批准的上限。
+# 12-09/10 第一次运行用掉 600（Qwen 350、Ministral 250，各自到上限停下）；12-10 同意总上限加到 1000。
 TOTAL_PAID=${TOTAL_PAID:-1000}
 USED=$(grep -rl --include='*.json' '"model_version": "deepseek' cache/ 2>/dev/null | wc -l)
 LEFT=$(( TOTAL_PAID - USED )); [ $LEFT -lt 0 ] && LEFT=0

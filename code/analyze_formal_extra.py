@@ -1,4 +1,4 @@
-"""（导师写，2026-12-11，看到正式结果之后写）预注册里规定要报告、但冻结的 analyze_formal.py 没打印的几项。
+"""（2026-12-11，看到正式结果之后写）预注册里规定要报告、但冻结的 analyze_formal.py 没打印的几项。
 只复用 analyze_formal.py 里的函数和预注册的设定（按题聚类自助法、种子 20261203），不新增检验、不改判定规则。
   python3 analyze_formal_extra.py --tag main [--n-boot 10000] [--n-boot-dev 2000]
 

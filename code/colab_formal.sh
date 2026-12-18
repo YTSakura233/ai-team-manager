@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# （导师写，2026-12-08）本机驱动 Colab G4 上的正式实验（学生 12-08 定：就用 Colab 跑）。
+# （2026-12-08）本机驱动 Colab G4 上的正式实验（12-08 定：就用 Colab 跑）。
 #   caffeinate -i bash colab_formal.sh <代码包.tar.gz> <本机同步目录>
 # 同步目录里放：000_*.tar.gz（测速缓存，先解）和之后每 30 分钟取回的 sync_*.tar.gz（增量）。机器断了就重新申请，
 # 把这些包按顺序传上去再跑一遍，已完成的调用全走缓存。
 # 无论怎样结束（跑完、失败、超时、余额不够、本脚本被中断）都关机。
 #   MAX_HOURS（默认 14）：从第一次分到机器算起，到点就停；MIN_UNITS（默认 12）：余额低于它就停；
 #   EVERY（默认 1500 秒）：每轮在云上守多久再打包取回（命令连续执行，防闲置回收）；MAX_RESUMES（默认 3）：机器断了最多重开几次。
-#   GPUS（默认 G4；12-08 试过 H100：这个账号没有 H100 权限，学生定只等 G4）：每轮按这个顺序试。先分到哪种就锁定哪种，
+#   GPUS（默认 G4；12-08 试过 H100：这个账号没有 H100 权限，决定只等 G4）：每轮按这个顺序试。先分到哪种就锁定哪种，
 #   记在 同步目录/gpu.txt，之后断机重开、重跑本脚本都只申请这一种（正式实验只在一个平台上跑）。
-#   12-11 学生定改用 A100（G4 从 12-10 16:11 到 12-11 09:20 申请 314 次全是 503）：GPUS 默认改 A100，gpu.txt 改成 A100。
+#   12-11 改用 A100（G4 从 12-10 16:11 到 12-11 09:20 申请 314 次全是 503）：GPUS 默认改 A100，gpu.txt 改成 A100。
 #   A100 有 40/80 GB 两种、申请时选不了，分到后先看显存，不到 70 GB 就关掉重申请。G4 上的初稿（000_G4 和同步包）照常全部上传沿用；
 #   开机准备后先跑一次换卡检查（colab_hw_check.py），结果记在 同步目录/hw_check.log。
 #   ADOPT=1：不申请，直接接管网页上分到的那台（要先停掉另一个在申请的驱动）。
-#   MAX_RATE（默认 22 单元/小时）：分到后每小时扣费高于它就停（按余额约 190、最多约 8 小时算），回来问学生。
+#   MAX_RATE（默认 22 单元/小时）：分到后每小时扣费高于它就停（按余额约 190、最多约 8 小时算），停下等人工确认。
 set -u
 export PATH="$HOME/.local/bin:$PATH"
 TAR=$1; SYNC=$2; S=formal
@@ -42,7 +42,7 @@ allocate() {
       say "第 $i 次 $g 没分到：$(tail -n 1 "$SYNC/new.log" | cut -c1-90)"
     done
     colab sessions 2>&1 | grep -q "$S" && { say "会话残留，关掉"; colab stop -s $S >/dev/null 2>&1; }
-    sleep "${RETRY_SLEEP:-1}"   # 12-09 学生定 1 秒（之前试过 2 分钟、30 秒）（Google 没公布申请频率限制；每次申请本身要 3～4 分钟才回 503）
+    sleep "${RETRY_SLEEP:-1}"   # 12-09 定 1 秒（之前试过 2 分钟、30 秒）（Google 没公布申请频率限制；每次申请本身要 3～4 分钟才回 503）
   done
   return 1
 }
@@ -71,7 +71,7 @@ sync_once() {   # sync_once 在云上守几秒
 }
 
 resumes=0; STATE=""
-if [ "${ADOPT:-0}" = 1 ]; then   # 12-10 加：接管学生在网页上分到的机器（见 colab_adopt.py）；之后断了重开仍走 allocate
+if [ "${ADOPT:-0}" = 1 ]; then   # 12-10 加：接管在网页上手动分到的机器（见 colab_adopt.py）；之后断了重开仍走 allocate
   LOCK=${LOCK:-G4}
   "$HOME/.local/share/uv/tools/google-colab-cli/bin/python" colab_adopt.py $S "$LOCK" || { say "没接管成，什么都没动"; exit 1; }
   echo "$LOCK" > "$SYNC/gpu.txt"; say "接管了网页分到的 $LOCK"
@@ -86,13 +86,13 @@ fi
 T0=$(date +%s)          # MAX_HOURS 从第一次分到机器算起（12-09 改：以前从驱动启动算，等机器的时间也被算进去）
 trap cleanup EXIT
 sleep 20; r=$(rate); say "$LOCK 每小时扣 ${r:-?} 单元，余额 $(units)"
-[ -n "$r" ] && awk "BEGIN{exit !($r > $MAX_RATE)}" && { say "每小时 $r 高于 $MAX_RATE，停，回来问学生"; exit 1; }
+[ -n "$r" ] && awk "BEGIN{exit !($r > $MAX_RATE)}" && { say "每小时 $r 高于 $MAX_RATE，停，停下等人工确认"; exit 1; }
 getlogs() { for p in 8001 8002; do colab download -s $S /content/serve_$p.log "$SYNC/serve_${p}_$(date +%H%M).log" >/dev/null 2>&1; done; }
 setup || { say "准备没通过，取回服务日志后停（看 $SYNC/setup.log 和 serve_*.log）"; getlogs; exit 1; }
 if [ "$LOCK" != G4 ] && ! grep -q CHECK_DONE "$SYNC/hw_check.log" 2>/dev/null; then   # 12-11：换卡检查（正式运行已在后台同时跑）
   say "换卡检查：在 $LOCK 上重写两边各 200 份初稿，和 G4 比"
   colab exec -s $S --timeout 1800 -f colab_hw_check.py 2>&1 | tee -a "$SYNC/hw_check.log" | grep -E "^CHECK|###"
-  if ! grep -q CHECK_DONE "$SYNC/hw_check.log"; then say "换卡检查没通过，取回进度后停，回来问学生"; sync_once 10; exit 1; fi
+  if ! grep -q CHECK_DONE "$SYNC/hw_check.log"; then say "换卡检查没通过，取回进度后停，停下等人工确认"; sync_once 10; exit 1; fi
 fi
 fails=0; first=1
 while true; do

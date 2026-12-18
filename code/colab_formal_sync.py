@@ -1,4 +1,4 @@
-"""（导师写，2026-12-08）正式实验进行中由 colab_formal.sh 一轮接一轮地执行：先在云上守 WATCH 秒（每分钟打一行心跳），
+"""（2026-12-08）正式实验进行中由 colab_formal.sh 一轮接一轮地执行：先在云上守 WATCH 秒（每分钟打一行心跳），
 再报进度、打包上次同步以后新写的缓存和结果。
 12-09 加"守着"：12-08/09 两台 G4 都在最后一个命令结束后约 20～25 分钟被 Colab 收回（后台 GPU 满载也不算），
 所以让命令一直在执行，两轮之间只隔取回文件的几十秒。
@@ -46,7 +46,7 @@ open(MARK, "w").close()
 os.utime(MARK, (t, t))                 # 记的是开始打包的时刻：打包期间新写的文件下次还会带上
 print(f"同步包：{n} 个文件，{os.path.getsize('/content/sync.tar.gz') / 1e6:.1f} MB")
 
-running = sh("pgrep -f '[c]olab_formal_run.sh|[c]olab_formal_fix.sh'") != ""
+running = sh("pgrep -f '[c]olab_formal_run.sh|[c]olab_formal_fix.sh|[r]q2a_run.sh|[r]q2b_run.sh|[r]q2c_run.sh|[s]tudy2_pilot_run.sh|[s]tudy2_main_run.sh'") != ""   # 12-12 加 RQ2 实验 A，12-13 加实验 B、实验 C，12-14 加研究 2
 hold = os.path.exists("/content/formal_HOLD") and sh("pgrep -f '[c]olab_formal_fix.sh'") != ""   # 补跑中：原脚本写的 FAILED 不算
 state = ("running" if hold else "done" if os.path.exists("/content/formal_DONE") else "failed" if os.path.exists("/content/formal_FAILED")
          else "running" if running else "idle")

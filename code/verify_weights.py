@@ -1,4 +1,4 @@
-"""（导师写，2026-12-04）核对云上的模型文件和预注册锁定的 Hugging Face 版本逐字节相同。
+"""（2026-12-04）核对云上的模型文件和预注册锁定的 Hugging Face 版本逐字节相同。
 
 预注册锁定的是 Hugging Face 的 commit（REVISIONS）。在魔搭等平台上，模型可能从 ModelScope 镜像或 hf-mirror 下载，
 版本号对不上，但只要每个文件的哈希和那个 commit 里的一样，就是同一份权重。

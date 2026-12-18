@@ -1,4 +1,4 @@
-"""（导师写，2026-12-11）从分析输出画论文的两张图，数字和附录表同源（make_appendix.parse）。
+"""（2026-12-11）从分析输出画论文的两张图，数字和附录表同源（make_appendix.parse）。
   图 1  fig1_budget.png/pdf   各预算下 F、H、重做的 D 和 R
   图 2  fig2_gain.png/pdf     层级比扁平多出的预期正确率，随审查者准确率 p 变化
   python3 make_figures.py   （需要 matplotlib；本机用 /opt/anaconda3/bin/python3）

@@ -1,4 +1,4 @@
-"""（导师写，2026-12-06）Ministral 服务前面的薄转发层。
+"""（2026-12-06）Ministral 服务前面的薄转发层。
 
 问题：vLLM 0.34 对 Ministral-3 强制用 Mistral 分词器（--tokenizer-mode hf 会报错 "This model requires
 `--tokenizer-mode mistral`"），而 Mistral 分词器不接受 chat_template_kwargs，返回 400。

@@ -1,4 +1,4 @@
-"""（导师写，2026-11-29）粗测：自然误判有多少。
+"""（2026-11-29）粗测：自然误判有多少。
 
 目的、判断规则见 03_学习资料/实验总览.md 的"粗测：自然误判有多少"一节。
 做法：Qwen 自己审 Qwen 写对的初稿（不告诉它结论），判"错"时写 2～3 句理由。
@@ -37,7 +37,7 @@ TELL_EXTRA = re.compile(r"answer key|mask(?:s|ed|ing)? (?:the|this|an|that) erro
 
 
 def drafts():
-    """每道题一份 Qwen 写对、没截断的初稿（种子最小的那份）；去掉学生盲读过的题。"""
+    """每道题一份 Qwen 写对、没截断的初稿（种子最小的那份）；去掉盲读过的题。"""
     read = {v["item"] for k in KEYS for v in json.load(open(f"results/{k}.json")).values()}
     best = {}
     for r in map(json.loads, open("results/check_qwen_r_screen.jsonl")):
@@ -107,7 +107,7 @@ EXTRA = Path("results/natural_fp_extra.jsonl")
 
 
 def extra():
-    """补充（2026-11-29，5 轮后只有 11 条，学生不在时导师决定）：还没得到合格自然误判的题，
+    """补充（2026-11-29，5 轮后只有 11 条，当时决定）：还没得到合格自然误判的题，
     把它们其余的对初稿（别的种子）各审一次（种子 = 初稿种子 + NAT_SEED），每道题最多取一条，累计够 18 条就停。"""
     read = {v["item"] for k in KEYS for v in json.load(open(f"results/{k}.json")).values()}
     first = {d["item"]: d["seed"] for d in drafts()}

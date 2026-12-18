@@ -1,4 +1,4 @@
-# 盲分：操控检查开放题 · 回答（学生填）
+# 盲分：操控检查开放题 · 回答（盲分者填）
 
 说话人 T / M / U；强制力 F / S / U；模拟 Y / N。规则见 [open_probe_samples.md](open_probe_samples.md)。
 

@@ -1,4 +1,4 @@
-"""（导师写，2026-12-08）Colab G4 上的正式实验：开机准备，在云上执行（本机用 colab_formal.sh 驱动）。
+"""（2026-12-08）Colab G4 上的正式实验：开机准备，在云上执行（本机用 colab_formal.sh 驱动）。
 
 可以重复执行（机器断了换一台、或同一台再跑一次都行）：
   解包代码 → 按顺序解包 /content/in_*.tar.gz（测速缓存、之前同步回来的缓存和结果）→ 装 vLLM（卸掉冲突的 torchaudio）
@@ -20,6 +20,9 @@ MODELS = [("Qwen/Qwen3.5-9B", "c202236235762e1c871ad0ccb60c8ee5ba337b9a", 8001),
 URLS = ('{"qwen3.5:9b": ["http://localhost:8001/v1", "Qwen/Qwen3.5-9B"], '
         '"ministral-3:8b": ["http://localhost:8012/v1", "mistralai/Ministral-3-8B-Instruct-2512-BF16"]}')
 T0 = time.time()
+# 12-12 加（RQ2 实验 A）：后台跑哪个脚本、要不要 DeepSeek key。默认值和 RQ1 一样
+RUN_SCRIPT = os.environ.get("RUN_SCRIPT", "colab_formal_run.sh")
+NEED_DSK = os.environ.get("NEED_DSK", "1") == "1"
 
 
 def sh(cmd, tail=2500):
@@ -121,20 +124,20 @@ for s in ("env", "smoke"):
     ok = ok and r.returncode == 0
 
 step("后台正式运行")
-running = subprocess.run("pgrep -f '[c]olab_formal_run.sh'", shell=True, capture_output=True).returncode == 0
+running = subprocess.run(f"pgrep -f '[{RUN_SCRIPT[0]}]{RUN_SCRIPT[1:]}'", shell=True, capture_output=True).returncode == 0
 if os.path.exists("/content/formal_DONE"):
     print("已经跑完（/content/formal_DONE），不再起", flush=True)
 elif running:
     print("已经在跑，不再起", flush=True)
-elif not (ok and has_key):
+elif not (ok and (has_key or not NEED_DSK)):
     print("准备没全过（或没有 key），不起正式运行。SETUP_FAILED", flush=True)
     sys.exit(1)
 else:
     os.makedirs("/content/logs", exist_ok=True)
     if os.path.exists("/content/formal_FAILED"):
         os.remove("/content/formal_FAILED")       # 上次失败后重起：已完成的调用都走缓存
-    background(["bash", "colab_formal_run.sh"], "/content/logs/run.log", cwd=C)
+    background(["bash", RUN_SCRIPT], "/content/logs/run.log", cwd=C)
     time.sleep(5)
-    print("已在后台起 colab_formal_run.sh；进度见 /content/formal_status.txt", flush=True)
+    print(f"已在后台起 {RUN_SCRIPT}；进度见 /content/formal_status.txt", flush=True)
 sh("tail -n 5 /content/formal_status.txt 2>/dev/null")
 print(f"\n准备结束，用时 {int(time.time() - T0)} 秒。SETUP_OK", flush=True)

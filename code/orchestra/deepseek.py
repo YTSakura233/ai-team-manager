@@ -1,8 +1,8 @@
-"""DeepSeek 官方 API 调用层（2026-12-01，导师写）：接口和 orchestra/llm.py 的 LLM 相同，带同样的磁盘缓存。
+"""DeepSeek 官方 API 调用层（2026-12-01）：接口和 orchestra/llm.py 的 LLM 相同，带同样的磁盘缓存。
 
 用途：试做 5d 用 deepseek-v4-pro 写真理由（决定 10 的退路，5c 因 Gemini 免费层每天 20 次等不及）。
 key 从 code/.env 的 DEEPSEEK_API_KEY 读，不进版本库；只放在请求头里，不写进缓存和日志。
-注意（见 02_导师意见/参考_免费算力与API.md §2d）：没有 seed 参数，开思考时 temperature 不起作用，
+注意（见 02_研究笔记/参考_免费算力与API.md §2d）：没有 seed 参数，开思考时 temperature 不起作用，
 所以结果不能逐字复现；每次返回的实际模型名和 system_fingerprint 都记在缓存里。
 """
 

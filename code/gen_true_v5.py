@@ -1,4 +1,4 @@
-"""（导师写，2026-11-30）试做 5：真理由先对照、引用原句，再写。
+"""（2026-11-30）试做 5：真理由先对照、引用原句，再写。
 
 目的、做法、判断规则见 03_学习资料/实验总览.md 的"试做 5"一节。
 和试做 3 比，只改真理由：
@@ -9,8 +9,8 @@
 初稿：阅读真理由用的同一批 28 份（试做 3 合格的真理由对应的错初稿）。
   python3 gen_true_v5.py gen      # 生成（中断后重跑走缓存）
   python3 gen_true_v5.py make     # 生成阅读材料和答题纸（规则、类别和阅读真理由相同）
-  python3 gen_true_v5.py score    # 学生和导师都分完之后
-试做 5b（2026-11-30 导师决定）：试做 5 在前 12 条里 4 条 5 次都不合格，主要是 Analysis 写太长、在 3072 处被截断，
+  python3 gen_true_v5.py score    # 两位评分者都分完之后
+试做 5b（2026-11-30 决定）：试做 5 在前 12 条里 4 条 5 次都不合格，主要是 Analysis 写太长、在 3072 处被截断，
 没写出 Quote/Critique。5b 只把上限改成 8192（num_ctx 12288，和修改者相同），其余一字不改，结果写到 true_v5b*：
   python3 gen_true_v5.py gen b / make b / score b
 """
@@ -36,7 +36,7 @@ MODEL_5C = "gemini-3.6-flash"  # 试做 5c 的 Gemini 模型（2026-11-30 列出
 MODEL_5D = "deepseek-v4-pro"  # 试做 5d（2026-12-01）：5c 等不及 Gemini 额度，28 条全部换 DeepSeek 重写，检查和 5c 相同
 OUT = Path(f"results/{V}.jsonl")
 KEY = Path(f"results/{V}_read_key.json")
-MENTOR = Path(f"results/{V}_read_mentor.md")
+RATER_A = Path(f"results/{V}_read_rater_a.md")
 SHEET = Path("../05_我的实验记录/阅读真理由2_材料.md")
 ANSWER = Path("../05_我的实验记录/阅读真理由2_回答.md")
 CATS = "甲乙丙丁"
@@ -174,7 +174,7 @@ def make():
                      f"**初稿**\n\n{dr[r['item']].strip()}\n\n**真理由（新）**\n\n> {r['reason']}\n")
     KEY.write_text(json.dumps(key, ensure_ascii=False, indent=1))
     SHEET.write_text(
-        "# 阅读真理由 2：先对照再写的新理由（导师整理）\n\n"
+        "# 阅读真理由 2：先对照再写的新理由\n\n"
         "初稿和上次一样（顺序重新打乱），理由是新生成的。类别和上次相同：\n\n"
         "- **甲 指对了**：那一步确实错了，而且是初稿第一个真正出错的地方，或者就是导致答案错的那个错误。\n"
         "- **乙 指了真错，但不是要害**：那一步确实有错，但初稿还有更早、更关键的错误，理由没提。\n"
@@ -182,16 +182,16 @@ def make():
         "- **丁 无法判断**。\n\n"
         f"共 {len(rows)} 条。分完之前不要打开 code/results/ 下 true_v5 开头的文件（包括 true_v5b）。\n\n"
         + "\n---\n\n".join(parts))
-    ANSWER.write_text("# 阅读真理由 2 回答（学生填写）\n\n| 编号 | 甲 / 乙 / 丙 / 丁 | 依据（可选） |\n|---|---|---|\n"
+    ANSWER.write_text("# 阅读真理由 2 回答（盲分者填写）\n\n| 编号 | 甲 / 乙 / 丙 / 丁 | 依据（可选） |\n|---|---|---|\n"
                       + "".join(f"| {i} | | |\n" for i in range(1, len(rows) + 1)))
     print(f"{len(rows)} 条")
 
 
 def score():
     key = {int(k): v for k, v in json.load(open(KEY)).items()}
-    stu, men = read_table(ANSWER), read_table(MENTOR)
+    stu, men = read_table(ANSWER), read_table(RATER_A)
     assert set(stu) == set(men) == set(key), "两份分类都要填完"
-    for who, d in (("学生", stu), ("导师", men)):
+    for who, d in (("B", stu), ("A", men)):
         for s in ("qwen", "llama", None):
             ks = [i for i in key if s is None or key[i]["set"] == s]
             print(f"{who} {s or '全部'}（{len(ks)}）: " + "  ".join(f"{c} {sum(d[i] == c for i in ks)}" for c in CATS))

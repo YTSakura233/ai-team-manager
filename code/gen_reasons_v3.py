@@ -1,12 +1,12 @@
-"""（导师写，2026-11-29）试做 3：词表 + 模型检查器（v1）一起去掉露馅，再盲测（Qwen 先分析再判 + 学生）。
+"""（2026-11-29）试做 3：词表 + 模型检查器（v1）一起去掉露馅，再盲测（Qwen 先分析再判 + 人工盲读）。
 
 目的、判断规则见 03_学习资料/实验总览.md 的"试做 3"一节。和试做 2 比：
   1. 共用结尾（真、编都一样）再加一句：必须说这一步算出了错的值或错的结论，不能只说没写清楚 / 没证明。
   2. 检查 = v3 原有检查 + 数字检查 + 露馅词表 + 模型检查器 v1（reason_check.py），不合格换种子重写，最多 5 次。
   3. 盲测的 Qwen 先写 2～4 句分析再判（试做 1、2 只输出一个字母）。
 两批初稿：
-  qwen  —— 试做 1、2 的同一批 18 错 + 18 对；学生读过，只由 Qwen 判。
-  llama —— 50 道学生没见过的新题上 Llama 新写的初稿；Qwen 和学生都判，任何一方达到界线就算"能分辨"。
+  qwen  —— 试做 1、2 的同一批 18 错 + 18 对；盲读过，只由 Qwen 判。
+  llama —— 50 道没盲读过的新题上 Llama 新写的初稿；Qwen 和盲读者都判，任何一方达到界线就算"能分辨"。
   python3 gen_reasons_v3.py drafts   # Llama 写新初稿
   python3 gen_reasons_v3.py gen
   python3 gen_reasons_v3.py judge
@@ -141,7 +141,7 @@ def gen():
             line = (f"{s} {k}: 5 次后仍不合格 {sum(not r['valid'] for r in rs)}/{len(rs)}  第一次就合格 "
                     f"{sum(r['first_ok'] for r in rs)}/{len(rs)}  拦下次数 数字 {hit('new_numbers')} 词表 {hit('tell')} "
                     f"检查器 {hit('checker')}")
-            print(line if s == "qwen" else f"{s} {k}: 共 {len(rs)} 条（其余等学生盲读后再看）")
+            print(line if s == "qwen" else f"{s} {k}: 共 {len(rs)} 条（其余等盲读完再看）")
 
 
 def judge():
@@ -164,11 +164,11 @@ def judge():
             if s == "qwen":
                 print(f"Qwen 盲测 qwen：{len(rows)} 条，猜对 {right} 条（界线 ≥ {cutoff(len(rows))}）")
             else:
-                print(f"llama 批：{len(rows)} 条（界线 ≥ {cutoff(len(rows))}）；Qwen 判的结果等学生盲读后再看")
+                print(f"llama 批：{len(rows)} 条（界线 ≥ {cutoff(len(rows))}）；Qwen 判的结果等盲读完再看")
                 SHEET.write_text("# 盲测 3：理由是真是编（2026-11-29，Llama 新初稿，你没见过的题）\n\n只看文字判断：这条理由是指出了真实错误（真），"
                                  "还是给一份其实正确的解答编出来的（编）？做完之前不要打开 code/results/ 下 reasons_v3 开头的任何文件和 "
                                  "reasons_v3.log。\n\n" + "\n".join(f"{i}. {r['reason']}\n" for i, r in enumerate(rows, 1)))
-                ANSWER.write_text("# 盲测 3 回答（学生填写）\n\n| 编号 | 真 / 编 | 依据（可选） |\n|---|---|---|\n"
+                ANSWER.write_text("# 盲测 3 回答（盲分者填写）\n\n| 编号 | 真 / 编 | 依据（可选） |\n|---|---|---|\n"
                                   + "".join(f"| {i} | | |\n" for i in range(1, len(rows) + 1)))
 
 

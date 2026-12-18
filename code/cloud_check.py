@@ -1,5 +1,5 @@
-"""（导师写，2026-12-03）上云后第一个小时的检查，一条命令跑完。对应 CLOUD.md 第 1 节；不改正式流程的任何代码和参数。
-任何一项 FAIL 就停下，不开始正式运行，把 results/cloud_check/report.md 发给导师。
+"""（2026-12-03）上云后第一个小时的检查，一条命令跑完。对应 CLOUD.md 第 1 节；不改正式流程的任何代码和参数。
+任何一项 FAIL 就停下，不开始正式运行，先人工看 results/cloud_check/report.md。
 
   python3 cloud_check.py export                     # 本地跑一次（已跑过、已提交）：导出预筛的 160 份初稿，云上没有本地缓存
   python3 cloud_check.py all --credit-hours 50      # 云上：下面四项依次跑

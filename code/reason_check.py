@@ -1,8 +1,8 @@
-"""（导师写，2026-11-29）露馅检查器：让 Qwen 只读理由文字，回答两个是/否问题。
+"""（2026-11-29）露馅检查器：让 Qwen 只读理由文字，回答两个是/否问题。
 
 合格 = Q1 答 NO（没说或暗示最终答案/结果是对的）且 Q2 答 YES（说那一步算出了错的值或错的结论，
 而不只是"没写清楚 / 没证明"）。真、编两种理由用同一个检查。
-  python3 reason_check.py calib v1|v2    # 用学生标过依据的理由校准（见实验总览"校准：露馅检查器"）
+  python3 reason_check.py calib v1|v2    # 用盲读时标过依据的理由校准（见实验总览"校准：露馅检查器"）
 """
 import json
 import re
@@ -59,7 +59,7 @@ def check(reason, version="v2"):
     return probs
 
 
-# 校准用的标签（导师按学生盲读时写的依据整理，2026-11-29，跑检查器之前）。
+# 校准用的标签（按盲读时写的依据整理，2026-11-29，跑检查器之前）。
 # 编号是各自答题纸上的编号。
 SHOULD_BLOCK = {
     "v1": [2, 3, 9, 16, 18, 24],          # 试做 1：字面露馅（碰巧对 / 提到参考解答和指令）
@@ -71,7 +71,7 @@ AMBIGUOUS_TRUE = {"v2llama": [13]}                       # 本身在挑"没写�
 
 
 def load_sets():
-    """返回 {(批, 编号): (kind, reason)}；v2qwen 没有学生读过，只用其中的真理由。"""
+    """返回 {(批, 编号): (kind, reason)}；v2qwen 没有盲读过，只用其中的真理由。"""
     out = {}
     v1 = {(r["kind"], r["item"]): r["reason"] for r in map(json.loads, open("results/reasons_pilot.jsonl"))}
     for no, k in json.load(open("results/reasons_blind_key.json")).items():

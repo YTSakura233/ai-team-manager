@@ -1,11 +1,11 @@
-"""（导师写，2026-11-28）试做 2：去掉"字面露馅"后重新生成真/编理由，并盲测。
+"""（2026-11-28）试做 2：去掉"字面露馅"后重新生成真/编理由，并盲测。
 
 目的、判断规则见 03_学习资料/实验总览.md 的"试做 2"一节。和试做 1（gen_reasons.py）比，只改两处：
   1. 共用结尾（真、编都一样）加一句：写得像确定它错了，不许说或暗示任何答案是对的，不许提判决。
   2. 加"露馅词"检查（真、编同一份词表），和数字检查一起，不合格换种子重写，最多 5 次。
 两批初稿：
   qwen  —— 试做 1 的同一批 18 错 + 18 对 Qwen 初稿；Qwen 判，按规则判断。
-  llama —— 学生没读过的题上的 Llama 初稿（错 13、对 12）；学生盲读，只作对照（Qwen 也判一遍，只作对照）。
+  llama —— 没盲读过的题上的 Llama 初稿（错 13、对 12）；盲读，只作对照（Qwen 也判一遍，只作对照）。
   python3 gen_reasons_v2.py gen
   python3 gen_reasons_v2.py judge
 """
@@ -41,7 +41,7 @@ TELL = re.compile(r"coinciden|happen(?:s|ed)? to|by chance|accident|lucky|luck\b
 
 
 def llama_drafts(items):
-    read = {v["item"] for v in json.load(open("results/reasons_blind_key.json")).values()}   # 学生读过的题
+    read = {v["item"] for v in json.load(open("results/reasons_blind_key.json")).values()}   # 盲读过的题
     out = []
     for r in map(json.loads, open("results/screen_models_math50.jsonl")):
         if r["model"] != "llama3.1:8b" or r["truncated"] or r["item"] in read:
@@ -118,7 +118,7 @@ def judge():
                                  "还是给一份其实正确的解答编出来的（编）？答案在 code/results/reasons_v2_llama_key.json，"
                                  "做完之前不要打开；code/results/reasons_v2_judge.jsonl 也先不要看。\n\n"
                                  + "\n".join(f"{i}. {r['reason']}\n" for i, r in enumerate(rows, 1)))
-                ANSWER.write_text("# 盲测 2 回答（学生填写）\n\n| 编号 | 真 / 编 | 依据（可选） |\n|---|---|---|\n"
+                ANSWER.write_text("# 盲测 2 回答（盲分者填写）\n\n| 编号 | 真 / 编 | 依据（可选） |\n|---|---|---|\n"
                                   + "".join(f"| {i} | | |\n" for i in range(1, len(rows) + 1)))
 
 
