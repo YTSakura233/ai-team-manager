@@ -181,7 +181,7 @@ def figure(cells, outdir):
         pfail = not ((cells[k].get("probe") or {}).get("para") or (0, 0, 0, True))[3]
         for t, col, dy, filled, lab in ((cells[k]["H1"], BLUE, 0.13, True, "original wording"),
                                          (cells[k].get("PD"), GREY if pfail else ORANGE, -0.13, False,
-                                          "reworded, failed comprehension check" if pfail else "reworded (exploratory)")):
+                                          "reworded, failed check" if pfail else "reworded (exploratory)")):
             if not t or t[0] is None:
                 continue
             est, lo, hi, _ = t

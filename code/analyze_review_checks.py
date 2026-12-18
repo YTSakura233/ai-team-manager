@@ -13,7 +13,7 @@
   2. 换说法 2×2 的 K（探索性）。
   3. 检验半条件率（同研究 1 第 2 条）。
   4. 改坏的拆分（各条件）。
-  5. 跨格子的等权平均 ΔD、ΔR（任务内 7 个设定等权；各格子独立按题重抽）。
+  5. 跨格子的等权平均 ΔD、ΔR（任务内 7 个设定等权；各格子独立按题重抽）；5b（12-19 补）同一任务各设定按题联合重抽。
 （2026-12-19 补）两个研究：真实审查者的冤枉率 a、抓错率 c 和 c/a 的自助法区间（检验半按题重抽，2,000 次）；
   研究 2：理解检查按条件分列（说话人答对数、能否保留答对数，各 20 条）。
 """
@@ -321,6 +321,27 @@ def study2(n_boot, n_boot_dev):
             xD, xR = sorted(b[0] for b in bs), sorted(b[1] for b in bs)
             tag = "7 个设定" if not drop else "去掉 OLMo-3.1"
             print(f"  {task}（{tag}）：平均 ΔD {eD:+.3f} [{pct(xD, .025):+.3f}, {pct(xD, .975):+.3f}]，"
+                  f"平均 ΔR {eR:+.3f} [{pct(xR, .025):+.3f}, {pct(xR, .975):+.3f}]")
+    # （12-19 补）联合重抽：同一任务的 7 个设定共用题库，按题同时重抽（每格只取自己有的题，保留重复次数）
+    print("\n==================== [5b] 跨格子等权平均（同上，但同一任务的各设定按题联合重抽）====================")
+    rng = random.Random(SEED)
+    for task in ("math", "mmlu"):
+        for drop in ((), ("olmo3",)):
+            cells = [(task, ex) for ex in EXECS if ex not in drop]
+            union = sorted(set().union(*(pooled[cl].keys() for cl in cells)))
+
+            def avg_j(items):
+                vD, vR = [], []
+                for cl in cells:
+                    by = pooled[cl]
+                    r = rates(by, [i for i in items if i in by], ("hier", "flat"), 1)
+                    vD.append(r["hier"][0][0] - r["flat"][0][0]); vR.append(r["hier"][1][0] - r["flat"][1][0])
+                return sum(vD) / len(vD), sum(vR) / len(vR)
+            eD, eR = avg_j(union)
+            bs = [avg_j(resample(union, rng)) for _ in range(n_boot_dev)]
+            xD, xR = sorted(b[0] for b in bs), sorted(b[1] for b in bs)
+            tag = "7 个设定" if not drop else "去掉 OLMo-3.1"
+            print(f"  {task}（{tag}，题库 {len(union)} 题）：平均 ΔD {eD:+.3f} [{pct(xD, .025):+.3f}, {pct(xD, .975):+.3f}]，"
                   f"平均 ΔR {eR:+.3f} [{pct(xR, .025):+.3f}, {pct(xR, .975):+.3f}]")
 
 
