@@ -163,7 +163,7 @@ def figure(cells, outdir):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     BLUE, ORANGE, INK, INK2, GREY = "#257de0", "#f47230", "#191919", "#666666", "#9a9a9a"
-    plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
+    plt.rcParams.update({"pdf.fonttype": 42, "font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
                          "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "axes.axisbelow": True})
     keys = sorted(cells, key=lambda k: (k[0] != "math", EX_FIG.index(k[1])))
@@ -197,7 +197,7 @@ def figure(cells, outdir):
     ax.set_yticks([top - ys[k] for k in keys])
     ax.set_yticklabels([f"{NAME[e]}, {TASK[t]}" for t, e in keys])
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("ΔD = D_H − D_F at B_max (share of correct drafts)")
+    ax.set_xlabel(r"$\Delta D = D_H - D_F$ at $B_{\max}$ (share of correct drafts)")
     ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, fontsize=7.5, borderaxespad=0.2)
     (outdir / "figures").mkdir(exist_ok=True)
     for ext in ("pdf", "png"):

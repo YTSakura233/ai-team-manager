@@ -18,7 +18,7 @@ from make_appendix import GRID, NAME, parse  # noqa: E402
 D = Path(__file__).resolve().parent / "figures"
 BLUE, ORANGE, GRAY, INK, INK2 = "#257de0", "#f47230", "#666666", "#191919", "#666666"
 Q = {"qwen": 0.960, "ministral": 0.845}   # 校准半初稿正确率，同结果节
-plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
+plt.rcParams.update({"pdf.fonttype": 42, "font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
                      "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "axes.axisbelow": True})
 SERIES = (("flat", "F", BLUE, "-", "o"), ("hier", "H", ORANGE, "-", "s"), ("redo", "Redo", GRAY, "--", "^"))
